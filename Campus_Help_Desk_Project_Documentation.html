@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Help Desk Queue Manager - Project Documentation</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #1f2937; font-size: 10.5pt; line-height: 1.42; margin: 0; }
+  h1, h2, h3 { color: #1f3a5f; margin-top: 0; page-break-after: avoid; }
+  h1 { font-size: 25pt; line-height: 1.12; }
+  h2 { font-size: 16pt; border-bottom: 2px solid #9e1b32; padding-bottom: 5px; margin-top: 20px; }
+  h3 { font-size: 12.5pt; margin-top: 14px; }
+  p { margin: 5px 0 8px; }
+  ul, ol { margin-top: 4px; margin-bottom: 8px; padding-left: 20px; }
+  li { margin-bottom: 3px; }
+  code { font-family: Consolas, monospace; background: #eef2f7; padding: 1px 4px; border-radius: 3px; }
+  pre { background: #172033; color: #f8fafc; border-radius: 5px; padding: 10px; font-family: Consolas, monospace; font-size: 8.5pt; line-height: 1.35; white-space: pre-wrap; page-break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.2pt; page-break-inside: avoid; }
+  th { background: #1f3a5f; color: white; border: 1px solid #1f3a5f; padding: 7px 6px; text-align: left; }
+  td { border: 1px solid #9aa7b5; padding: 6px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f6f8; }
+  .cover { min-height: 245mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; page-break-after: always; }
+  .cover-brand { color: #9e1b32; font-weight: bold; font-size: 12pt; letter-spacing: 0.5px; margin-top: 12mm; }
+  .cover-main { margin-top: 30mm; }
+  .cover-box { border-top: 3px solid #9e1b32; border-bottom: 3px solid #9e1b32; padding: 18px 10px; }
+  .subtitle { color: #52657a; font-size: 14pt; }
+  .meta { text-align: left; max-width: 130mm; margin: 20mm auto 0; font-size: 11pt; }
+  .meta div { display: flex; border-bottom: 1px solid #d5dae1; padding: 8px 0; }
+  .meta b { width: 45mm; }
+  .footer-note { color: #68798c; font-size: 8.5pt; }
+  .page-break { page-break-before: always; }
+  .small { font-size: 8.7pt; }
+  .callout { border-left: 5px solid #9e1b32; background: #f7f1f3; padding: 9px 12px; margin: 8px 0 12px; }
+  .pass { color: #157347; font-weight: bold; }
+  .fail { color: #b02a37; font-weight: bold; }
+  .uml { width: 100%; border: 1px solid #cbd5e1; background: white; padding: 8px; page-break-inside: avoid; }
+  .uml-row { display: flex; align-items: stretch; justify-content: center; gap: 14px; }
+  .uml-box { width: 27%; border: 2px solid #1f3a5f; background: white; font-size: 8.2pt; }
+  .uml-box strong { display: block; background: #1f3a5f; color: white; text-align: center; padding: 5px; }
+  .uml-box div { padding: 5px 7px; }
+  .uml-arrow { align-self: center; font-weight: bold; color: #9e1b32; }
+  .toc { margin-left: 12px; }
+  .toc div { border-bottom: 1px dotted #9aa7b5; margin: 5px 0; }
+  .toc b { float: right; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-brand">UGANDA CHRISTIAN UNIVERSITY<br>FACULTY OF ENGINEERING, DESIGN AND TECHNOLOGY</div>
+  <div class="cover-main">
+    <div class="cover-box">
+      <h1>Campus Help Desk<br>Queue Manager</h1>
+      <div class="subtitle">Object-Oriented Programming Project Documentation</div>
+    </div>
+    <div class="meta">
+      <div><b>Course</b> CSC2105 - Object Oriented Programming</div>
+      <div><b>Project type</b> Java Console Application</div>
+      <div><b>Student name</b> ______________________________</div>
+      <div><b>Registration No.</b> ______________________________</div>
+      <div><b>Submission</b> Advent 2026 Semester</div>
+    </div>
+  </div>
+  <div class="footer-note">Prepared against CSC2105 Project-Based Assessment Guidelines - Five Milestones, 20 marks each</div>
+</section>
+
+<h2>Document Control</h2>
+<table>
+  <tr><th>Item</th><th>Details</th></tr>
+  <tr><td>Project title</td><td>Campus Help Desk Queue Manager</td></tr>
+  <tr><td>Implementation language</td><td>Java 17 or later (verified with Java 21)</td></tr>
+  <tr><td>Project files</td><td><code>Ticket.java</code>, <code>TicketStatus.java</code>, <code>TechnicalTicket.java</code>, <code>AcademicTicket.java</code>, <code>HelpDeskQueue.java</code>, <code>Main.java</code>, <code>HelpDeskQueueTest.java</code></td></tr>
+  <tr><td>Required submission</td><td>Project source code, documentation, and presentation slides</td></tr>
+  <tr><td>Assessment criterion</td><td>Five milestones, each worth 20%, for a total of 100%</td></tr>
+</table>
+
+<h2>Contents</h2>
+<div class="toc">
+  <div>1. Executive Summary <b>3</b></div>
+  <div>2. Project Requirements and Scope <b>4</b></div>
+  <div>3. Milestone One: Object-Oriented Design and UML <b>5</b></div>
+  <div>4. Milestone Two: Encapsulation and Abstraction <b>8</b></div>
+  <div>5. Milestone Three: Inheritance and Reusability <b>10</b></div>
+  <div>6. Milestone Four: Polymorphism <b>12</b></div>
+  <div>7. Milestone Five: Testing, Integrity and Presentation <b>13</b></div>
+  <div>8. Requirements Traceability Matrix <b>16</b></div>
+  <div>9. Build, Run and Test Guide <b>18</b></div>
+  <div>10. Presentation and Defence Plan <b>19</b></div>
+</div>
+
+<section class="page-break">
+<h2>1. Executive Summary</h2>
+<p>The Campus Help Desk Queue Manager is an in-memory Java console information system for a university help desk. It registers technical support and academic assistance requests, creates unique ticket numbers, enforces a first-in, first-out waiting queue, maintains one active ticket, records completed tickets, supports search, and reports counts.</p>
+<p>The solution is modular and applies the CSC2105 OOP principles directly: encapsulation in private fields and controlled methods, abstraction through an abstract ticket base class, inheritance through two natural ticket subclasses, and polymorphism through a shared service-description contract. Data integrity is enforced by validation and guarded lifecycle transitions.</p>
+
+<h3>Milestone Status</h3>
+<table>
+  <tr><th>Milestone</th><th>Maximum</th><th>Evidence</th><th>Status</th></tr>
+  <tr><td>1. Object-Oriented Design and UML</td><td>20%</td><td>Domain model, UML, relationships and multiplicities</td><td><span class="pass">Evidence complete</span></td></tr>
+  <tr><td>2. Encapsulation and Abstraction</td><td>20%</td><td>Private/final fields, getters, abstract method, validation</td><td><span class="pass">Evidence complete</span></td></tr>
+  <tr><td>3. Inheritance and Reusability</td><td>20%</td><td>Two subclasses extend <code>Ticket</code>; reuse and risk discussion</td><td><span class="pass">Evidence complete</span></td></tr>
+  <tr><td>4. Polymorphism</td><td>20%</td><td>Uniform <code>Ticket</code> references and overridden descriptions</td><td><span class="pass">Evidence complete</span></td></tr>
+  <tr><td>5. Testing, Integrity and Presentation</td><td>20%</td><td>15 dependency-free tests; lifecycle and queue guards; defence guide</td><td><span class="pass">Evidence complete</span></td></tr>
+</table>
+<div class="callout"><b>Verification result:</b> The project compiled successfully and the test runner reported <b>15 passed, 0 failed</b>.</div>
+</section>
+
+<section class="page-break">
+<h2>2. Project Requirements and Scope</h2>
+<h3>2.1 Problem Statement</h3>
+<p>University students need a clear and fair way to request technical or academic help. A manual queue can lose track of waiting requests, the person currently being assisted, and completed requests. The system provides a unique ticket number and preserves registration order.</p>
+
+<h3>2.2 Functional Scope</h3>
+<ul>
+  <li>Register technical and academic tickets.</li>
+  <li>Generate sequential ticket numbers beginning with <code>HD-0001</code>.</li>
+  <li>Display tickets in first-in, first-out waiting order.</li>
+  <li>Serve one active ticket at a time.</li>
+  <li>Complete the active ticket and record it.</li>
+  <li>Search tickets by number, ignoring case.</li>
+  <li>Display registered, waiting, active and completed counts.</li>
+  <li>Reject invalid input and illegal operations with understandable messages.</li>
+</ul>
+
+<h3>2.3 Assumptions</h3>
+<ol>
+  <li>This is a single-user console application.</li>
+  <li>Data is held in memory and is lost when the program exits.</li>
+  <li>Only one ticket may be active at a time.</li>
+  <li>Student names and problem descriptions are mandatory.</li>
+  <li>Ticket identity and description do not change after registration.</li>
+  <li>Ticket numbers restart with <code>HD-0001</code> in each new run.</li>
+</ol>
+
+<h3>2.4 Technologies</h3>
+<table>
+  <tr><th>Technology</th><th>Purpose</th></tr>
+  <tr><td>Java 17+</td><td>Object-oriented implementation</td></tr>
+  <tr><td><code>ArrayDeque&lt;Ticket&gt;</code></td><td>FIFO waiting queue</td></tr>
+  <tr><td><code>ArrayList&lt;Ticket&gt;</code></td><td>Registered and completed ticket collections</td></tr>
+  <tr><td><code>Scanner</code></td><td>Console input</td></tr>
+  <tr><td><code>enum TicketStatus</code></td><td>Fixed lifecycle states</td></tr>
+</table>
+</section>
+
+<section class="page-break">
+<h2>3. Milestone One: Object-Oriented Design and UML Modelling</h2>
+<p><b>Requirement:</b> identify the main classes, attributes, methods and relationships; produce a clear UML class diagram showing inheritance, association or aggregation and multiplicity; explain each relationship.</p>
+
+<h3>3.1 Class Catalogue</h3>
+<table>
+  <tr><th>Class</th><th>Purpose</th><th>Main Members</th></tr>
+  <tr><td><code>Ticket</code></td><td>Abstract base for shared ticket data and lifecycle</td><td>number, name, description, status, validation, service contract, lifecycle methods</td></tr>
+  <tr><td><code>TechnicalTicket</code></td><td>Specialization for technical support</td><td>Constructs a ticket; overrides service description</td></tr>
+  <tr><td><code>AcademicTicket</code></td><td>Specialization for academic assistance</td><td>Constructs a ticket; overrides service description</td></tr>
+  <tr><td><code>TicketStatus</code></td><td>Fixed allowed ticket states</td><td><code>WAITING</code>, <code>IN_PROGRESS</code>, <code>COMPLETED</code></td></tr>
+  <tr><td><code>HelpDeskQueue</code></td><td>Business operations and queue management</td><td>waiting, registered and completed collections; active ticket; counter</td></tr>
+  <tr><td><code>Main</code></td><td>User interface</td><td>Menu and input/output methods</td></tr>
+  <tr><td><code>HelpDeskQueueTest</code></td><td>Dependency-free verification runner</td><td>15 test cases and result reporting</td></tr>
+</table>
+
+<h3>3.2 UML Class Diagram</h3>
+<div class="uml">
+  <div class="uml-row">
+    <div class="uml-box"><strong>Ticket &lt;&lt;abstract&gt;&gt;</strong><div>- ticketNumber: String<br>- studentName: String<br>- description: String<br>- status: TicketStatus<br>+ getServiceDescription(): String*</div></div>
+    <div class="uml-arrow">△<br>inheritance</div>
+  </div>
+  <div class="uml-row" style="margin-top:10px">
+    <div class="uml-box"><strong>TechnicalTicket</strong><div>+ getServiceDescription(): String</div></div>
+    <div class="uml-box"><strong>AcademicTicket</strong><div>+ getServiceDescription(): String</div></div>
+  </div>
+  <div class="uml-row" style="margin-top:12px">
+    <div class="uml-box"><strong>HelpDeskQueue</strong><div>- waitingTickets: Queue&lt;Ticket&gt;<br>- registeredTickets: List&lt;Ticket&gt;<br>- completedTickets: List&lt;Ticket&gt;<br>- activeTicket: Ticket</div></div>
+    <div class="uml-arrow">1 ◇—— 0..*<br>aggregation</div>
+    <div class="uml-box"><strong>TicketStatus &lt;&lt;enum&gt;&gt;</strong><div>WAITING<br>IN_PROGRESS<br>COMPLETED</div></div>
+  </div>
+</div>
+
+<h3>3.3 Relationship Explanation</h3>
+<table>
+  <tr><th>Relationship</th><th>Notation</th><th>Explanation</th></tr>
+  <tr><td>Inheritance</td><td><code>TechnicalTicket extends Ticket</code></td><td>The technical subclass is a specialised form of Ticket and reuses its state, validation and lifecycle.</td></tr>
+  <tr><td>Inheritance</td><td><code>AcademicTicket extends Ticket</code></td><td>The academic subclass is a specialised form of Ticket and provides a different service description.</td></tr>
+  <tr><td>Aggregation</td><td><code>HelpDeskQueue 1 ◇— 0..* Ticket</code></td><td>One queue manages zero or many tickets. Tickets are objects held within the queue's collections and active field.</td></tr>
+  <tr><td>Dependency</td><td><code>Main ..&gt; HelpDeskQueue</code></td><td>The console interface delegates ticket operations to the queue.</td></tr>
+  <tr><td>Association</td><td><code>Ticket → TicketStatus</code></td><td>Every ticket has exactly one status value taken from the fixed enum.</td></tr>
+</table>
+</section>
+
+<section class="page-break">
+<h3>3.4 Objects, Attributes and Methods</h3>
+<table>
+  <tr><th>Object</th><th>Attributes</th><th>Key Methods</th></tr>
+  <tr><td>Ticket</td><td>ticketNumber, studentName, description, status</td><td>getters, <code>getServiceDescription()</code>, <code>start()</code>, <code>complete()</code>, <code>toString()</code></td></tr>
+  <tr><td>HelpDeskQueue</td><td>waiting queue, registered list, completed list, active ticket, ticket counter</td><td>register, serve, complete, find, and count operations</td></tr>
+  <tr><td>User action</td><td>menu choice, name, description, search number</td><td>registration, display, search and exit operations</td></tr>
+</table>
+
+<h3>3.5 Domain Lifecycle</h3>
+<pre>Registration -> WAITING -> Serve -> IN_PROGRESS -> Complete -> COMPLETED</pre>
+<p>The lifecycle is deliberately restricted. No ticket can complete before becoming active, cannot be started twice, and cannot return from completed to waiting or in progress.</p>
+
+<h3>3.6 Milestone One Cross-Check</h3>
+<table>
+  <tr><th>Required Evidence</th><th>Implementation Evidence</th><th>Result</th></tr>
+  <tr><td>Main classes identified</td><td><code>Ticket</code>, ticket subclasses, <code>HelpDeskQueue</code>, <code>TicketStatus</code>, <code>Main</code></td><td class="pass">Complete</td></tr>
+  <tr><td>Attributes and methods explained</td><td>Class catalogue and UML in this document</td><td class="pass">Complete</td></tr>
+  <tr><td>Inheritance shown</td><td>Both subclasses extend <code>Ticket</code></td><td class="pass">Complete</td></tr>
+  <tr><td>Association/aggregation and multiplicity</td><td>Queue-to-ticket aggregation: <code>1 to 0..*</code></td><td class="pass">Complete</td></tr>
+  <tr><td>Relationship types explained</td><td>Inheritance, aggregation, dependency and association explained above</td><td class="pass">Complete</td></tr>
+</table>
+</section>
+
+<section class="page-break">
+<h2>4. Milestone Two: Encapsulation and Abstraction</h2>
+<h3>4.1 Encapsulation</h3>
+<p>Ticket fields are private and are changed only through controlled methods. Identity fields and text fields are <code>final</code>, so they cannot be reassigned after construction. Status remains mutable only because the ticket lifecycle requires it.</p>
+<pre>private final String ticketNumber;
+private final String studentName;
+private final String description;
+private TicketStatus status;</pre>
+<p>The queue collection fields are private. External code receives a <code>List.copyOf(...)</code> snapshot for display, preventing direct modification of the internal waiting or completed collections.</p>
+<pre>public List&lt;Ticket&gt; getWaitingTickets() {
+    return List.copyOf(waitingTickets);
+}</pre>
+
+<h3>4.2 Abstraction</h3>
+<p><code>Ticket</code> is abstract. It supplies the shared ticket data and lifecycle, but leaves the specific service description to concrete subclasses.</p>
+<pre>public abstract String getServiceDescription();</pre>
+<p><code>Main</code> sees the public operations of <code>HelpDeskQueue</code>; it does not manipulate <code>ArrayDeque</code>, <code>ArrayList</code>, or ticket status directly. This clean interface hides collection and lifecycle implementation details.</p>
+
+<h3>4.3 Validation and Illegal-State Prevention</h3>
+<table>
+  <tr><th>Rule</th><th>Implementation</th><th>Result</th></tr>
+  <tr><td>Blank student name</td><td><code>requireText(...)</code> in <code>Ticket</code></td><td>Throws <code>IllegalArgumentException</code></td></tr>
+  <tr><td>Blank description</td><td><code>requireText(...)</code> in <code>Ticket</code></td><td>Throws <code>IllegalArgumentException</code></td></tr>
+  <tr><td>Serve with active ticket</td><td><code>serveNextTicket()</code> checks <code>activeTicket</code></td><td>Rejects second active ticket</td></tr>
+  <tr><td>Serve empty queue</td><td><code>waitingTickets.isEmpty()</code></td><td>Rejects operation</td></tr>
+  <tr><td>Complete without active ticket</td><td><code>completeActiveTicket()</code> checks <code>activeTicket</code></td><td>Rejects operation</td></tr>
+  <tr><td>Illegal status transition</td><td><code>start()</code> and <code>complete()</code> validate the current status</td><td>Rejects transition</td></tr>
+  <tr><td>Unknown ticket</td><td><code>findTicket()</code> returns <code>null</code></td><td>Safe, ordinary not-found result</td></tr>
+</table>
+
+<h3>4.4 Validation Example</h3>
+<pre>private static String requireText(String value, String fieldName) {
+    if (value == null || value.trim().isEmpty()) {
+        throw new IllegalArgumentException(
+            fieldName + " cannot be empty.");
+    }
+    return value.trim();
+}</pre>
+</section>
+
+<section class="page-break">
+<h3>4.5 Milestone Two Cross-Check</h3>
+<table>
+  <tr><th>Required Evidence</th><th>Implementation Evidence</th><th>Result</th></tr>
+  <tr><td>Core classes implemented in Java</td><td>Seven source classes in project directory</td><td class="pass">Complete</td></tr>
+  <tr><td>Private/protected attributes</td><td>Ticket and queue fields use private/protected access</td><td class="pass">Complete</td></tr>
+  <tr><td>Controlled access</td><td>Public getters and explicit lifecycle/registration operations</td><td class="pass">Complete</td></tr>
+  <tr><td>Clean public interface</td><td>Menu delegates to queue public methods</td><td class="pass">Complete</td></tr>
+  <tr><td>Internal implementation hidden</td><td>Queue collections and ticket status are private</td><td class="pass">Complete</td></tr>
+  <tr><td>Blank or illegal input prevented</td><td><code>requireText</code>, enum states and guard checks</td><td class="pass">Complete</td></tr>
+</table>
+
+<h2>5. Milestone Three: Inheritance and Code Reusability</h2>
+<h3>5.1 Meaningful Inheritance Hierarchy</h3>
+<p>The hierarchy is natural to the domain: a technical ticket and an academic ticket are both kinds of help-desk ticket. The subclass constructors call <code>super(...)</code>, while the parent owns shared data and rules.</p>
+<pre>public class TechnicalTicket extends Ticket {
+    public TechnicalTicket(String ticketNumber,
+                           String studentName,
+                           String description) {
+        super(ticketNumber, studentName, description);
+    }
+}</pre>
+
+<h3>5.2 Reused Functionality</h3>
+<ul>
+  <li>Unique ticket number field.</li>
+  <li>Student name and description fields.</li>
+  <li>Text validation.</li>
+  <li>Ticket status and enum association.</li>
+  <li><code>WAITING → IN_PROGRESS → COMPLETED</code> lifecycle guards.</li>
+  <li>Shared string display logic.</li>
+  <li>Controlled getter methods.</li>
+</ul>
+<p>Only the service description differs for each subclass. This demonstrates reuse without copying the same fields and lifecycle rules into every concrete type.</p>
+
+<h3>5.3 Potential Inheritance Risk and Mitigation</h3>
+<p><b>Risk:</b> A subclass could override shared behaviour and break assumptions that every ticket follows the same lifecycle and display format. It could also make future changes to the base class propagate unexpectedly to every subclass.</p>
+<p><b>Mitigation:</b> Ticket fields are private; shared getters are <code>final</code>; lifecycle methods are <code>final</code>; <code>toString()</code> is <code>final</code>. Subclasses only override the abstract service-description method and are not permitted to weaken the ticket lifecycle.</p>
+</section>
+
+<section class="page-break">
+<h3>5.4 Milestone Three Cross-Check</h3>
+<table>
+  <tr><th>Required Evidence</th><th>Implementation Evidence</th><th>Result</th></tr>
+  <tr><td>Natural base/subclass hierarchy</td><td>Ticket base with TechnicalTicket and AcademicTicket subclasses</td><td class="pass">Complete</td></tr>
+  <tr><td>Base class plus specialised subclasses</td><td>Abstract parent plus two concrete subclasses</td><td class="pass">Complete</td></tr>
+  <tr><td>Inheritance promotes reuse</td><td>Shared fields, validation, lifecycle and formatting are inherited</td><td class="pass">Complete</td></tr>
+  <tr><td>Potential design risk discussed</td><td>Subclass override risk and mitigation explained</td><td class="pass">Complete</td></tr>
+</table>
+
+<h2>6. Milestone Four: Polymorphism and Flexible Behaviour</h2>
+<h3>6.1 Uniform Treatment</h3>
+<p>The queue stores objects as <code>Ticket</code>, not as separate technical or academic collections. Concrete behaviour is selected from the actual runtime object:</p>
+<pre>List&lt;Ticket&gt; tickets = List.of(
+    new TechnicalTicket(...),
+    new AcademicTicket(...));
+
+for (Ticket ticket : tickets) {
+    System.out.println(ticket.getServiceDescription());
+}</pre>
+
+<h3>6.2 Dynamic Method Dispatch</h3>
+<p>Calling <code>getServiceDescription()</code> on a <code>TechnicalTicket</code> invokes the technical implementation. Calling it on an <code>AcademicTicket</code> invokes the academic implementation. The calling code contains no <code>if</code> or <code>switch</code> on the concrete ticket type.</p>
+<table>
+  <tr><th>Object</th><th>Runtime Override</th><th>Output</th></tr>
+  <tr><td><code>TechnicalTicket</code></td><td><code>getServiceDescription()</code></td><td>Technical support</td></tr>
+  <tr><td><code>AcademicTicket</code></td><td><code>getServiceDescription()</code></td><td>Academic assistance</td></tr>
+</table>
+
+<h3>6.3 <code>toString()</code> Polymorphism</h3>
+<pre>return ticketNumber
+    + " | " + getServiceDescription()
+    + " | Student: " + studentName
+    + " | Issue: " + description
+    + " | Status: " + status;</pre>
+<p>The shared display method calls the polymorphic operation. Java uses the subclass implementation at runtime.</p>
+
+<h3>6.4 Extensibility Example</h3>
+<p>To add a library assistance category, a developer could add <code>LibraryTicket extends Ticket</code> and implement <code>getServiceDescription()</code>. Existing queue operations and <code>toString()</code> would continue to work without changing their <code>Ticket</code>-based logic.</p>
+</section>
+
+<section class="page-break">
+<h3>6.5 Milestone Four Cross-Check</h3>
+<table>
+  <tr><th>Required Evidence</th><th>Implementation Evidence</th><th>Result</th></tr>
+  <tr><td>Different subclasses treated uniformly</td><td><code>Queue&lt;Ticket&gt;</code>, <code>List&lt;Ticket&gt;</code>, and <code>Ticket</code> references</td><td class="pass">Complete</td></tr>
+  <tr><td>Common interface or base method</td><td><code>getServiceDescription()</code> declared in Ticket</td><td class="pass">Complete</td></tr>
+  <tr><td>Actual subclass behaviour demonstrated</td><td>Technical and academic service-description overrides</td><td class="pass">Complete</td></tr>
+  <tr><td>Sample code included</td><td>Uniform-loop example and output in this document</td><td class="pass">Complete</td></tr>
+</table>
+
+<h2>7. Milestone Five: Testing, Data Integrity and Presentation</h2>
+<h3>7.1 Test Execution</h3>
+<pre>javac -d out *.java
+java -cp out HelpDeskQueueTest</pre>
+<p><b>Verified output:</b></p>
+<pre>Test results: 15 passed, 0 failed.</pre>
+
+<h3>7.2 Test Coverage</h3>
+<table>
+  <tr><th>No.</th><th>Test Area</th><th>Integrity or Behaviour Checked</th></tr>
+  <tr><td>1</td><td>Registration</td><td>Ticket is registered and starts waiting</td></tr>
+  <tr><td>2</td><td>Number generation</td><td>First ticket is <code>HD-0001</code></td></tr>
+  <tr><td>3</td><td>Uniqueness</td><td>Two tickets receive different numbers</td></tr>
+  <tr><td>4-5</td><td>Text validation</td><td>Blank name and description are rejected</td></tr>
+  <tr><td>6</td><td>FIFO order</td><td>Waiting list preserves registration order</td></tr>
+  <tr><td>7</td><td>Serving</td><td>Earliest ticket becomes active</td></tr>
+  <tr><td>8</td><td>Empty queue</td><td>Serving is rejected</td></tr>
+  <tr><td>9</td><td>Completion</td><td>Active ticket becomes completed and is recorded</td></tr>
+  <tr><td>10</td><td>No active ticket</td><td>Completion is rejected</td></tr>
+  <tr><td>11-12</td><td>Search</td><td>Existing ticket is found; unknown number is not found</td></tr>
+  <tr><td>13</td><td>Polymorphism</td><td>Subclasses provide different service descriptions</td></tr>
+  <tr><td>14</td><td>Counts</td><td>Registered, waiting, active and completed totals stay consistent</td></tr>
+  <tr><td>15</td><td>Status transitions</td><td>Repeated/out-of-order transitions are rejected</td></tr>
+</table>
+</section>
+
+<section class="page-break">
+<h3>7.3 Data Integrity Rules</h3>
+<table>
+  <tr><th>Requirement</th><th>Rule</th><th>Evidence</th></tr>
+  <tr><td>Valid identity</td><td>Ticket number is generated by the queue</td><td><code>nextTicketNumber</code>, <code>formatTicketNumber()</code></td></tr>
+  <tr><td>Valid text</td><td>Names and descriptions cannot be null or blank</td><td><code>requireText()</code></td></tr>
+  <tr><td>FIFO processing</td><td>The oldest waiting ticket is served first</td><td><code>waitingTickets.remove()</code></td></tr>
+  <tr><td>One active ticket</td><td>No second ticket can become active</td><td><code>activeTicket != null</code> guard</td></tr>
+  <tr><td>Only valid transitions</td><td><code>WAITING</code> → <code>IN_PROGRESS</code> → <code>COMPLETED</code></td><td><code>start()</code> and <code>complete()</code></td></tr>
+  <tr><td>Atomic completion</td><td>Completed ticket is recorded and active field cleared together</td><td><code>completeActiveTicket()</code></td></tr>
+  <tr><td>Protected collections</td><td>Callers receive unmodifiable snapshots</td><td><code>List.copyOf(...)</code></td></tr>
+</table>
+
+<h3>7.4 Sample Console Demonstration</h3>
+<pre>========================================
+CAMPUS HELP DESK QUEUE MANAGER
+========================================
+1. Register technical support ticket
+2. Register academic assistance ticket
+3. View waiting queue
+4. Serve next ticket
+5. View active ticket
+6. Complete active ticket
+7. Search ticket
+8. View completed tickets
+9. View system statistics
+10. Exit
+
+Ticket registered: HD-0001 | Technical support
+| Student: Amina | Issue: Wi-Fi is unavailable
+| Status: WAITING</pre>
+
+<h3>7.5 Presentation Readiness</h3>
+<ul>
+  <li>Prepare a short problem statement and project objectives.</li>
+  <li>Explain the UML with inheritance, aggregation and multiplicity.</li>
+  <li>Demonstrate one ticket of each subclass and the waiting order.</li>
+  <li>Show the one-active-ticket and completion rules.</li>
+  <li>Run the test suite and explain several tests.</li>
+  <li>Limit the main demonstration to approximately five minutes.</li>
+  <li>Keep a backup of source code and compiled output.</li>
+</ul>
+</section>
+
+<section class="page-break">
+<h3>7.6 Milestone Five Cross-Check</h3>
+<table>
+  <tr><th>Required Evidence</th><th>Implementation Evidence</th><th>Result</th></tr>
+  <tr><td>Data integrity maintained</td><td>Validation and lifecycle/count guards implemented</td><td class="pass">Complete</td></tr>
+  <tr><td>Complete solution tested</td><td>15-test runner executed successfully</td><td class="pass">Complete</td></tr>
+  <tr><td>Presentation style prepared</td><td>Five-minute demonstration and defence guide included</td><td class="pass">Complete</td></tr>
+  <tr><td>Design and code explainable</td><td>Class catalogue, UML and principle-by-principle evidence included</td><td class="pass">Complete</td></tr>
+</table>
+
+<h2>8. Requirements Traceability Matrix</h2>
+<table>
+  <tr><th>Exam Requirement</th><th>Evidence in Project</th><th>Location</th></tr>
+  <tr><td>Real-world information system</td><td>University help desk ticket workflow</td><td><code>HelpDeskQueue.java</code>, <code>Main.java</code></td></tr>
+  <tr><td>Main classes identified</td><td>Seven-file model and responsibility table</td><td>README + Section 3</td></tr>
+  <tr><td>Inheritance and multiplicity UML</td><td>Ticket hierarchy and queue aggregation</td><td>Section 3.2</td></tr>
+  <tr><td>Encapsulation/private access</td><td>Private fields and immutable identity fields</td><td><code>Ticket.java</code>, <code>HelpDeskQueue.java</code></td></tr>
+  <tr><td>Abstraction/public interface</td><td>Abstract <code>Ticket</code> and public queue operations</td><td><code>Ticket.java</code>, <code>HelpDeskQueue.java</code></td></tr>
+  <tr><td>Validation</td><td>Blank text rejection and illegal-operation guards</td><td>Ticket and queue classes</td></tr>
+  <tr><td>Natural inheritance hierarchy</td><td><code>TechnicalTicket</code>, <code>AcademicTicket</code></td><td>Subclass source files</td></tr>
+  <tr><td>Inheritance risk discussed</td><td>Subclass override risk and final shared methods</td><td>Section 5.3</td></tr>
+  <tr><td>Polymorphic behaviour</td><td><code>getServiceDescription()</code> and <code>toString()</code></td><td>Ticket and subclass source files</td></tr>
+  <tr><td>Data integrity</td><td>Enum, lifecycle guards and collection snapshots</td><td>TicketStatus and queue source files</td></tr>
+  <tr><td>Testing</td><td>15 dependency-free tests</td><td><code>HelpDeskQueueTest.java</code></td></tr>
+  <tr><td>Presentation readiness</td><td>Five-minute guide and defence questions</td><td><code>PRESENTATION_GUIDE.md</code></td></tr>
+</table>
+</section>
+
+<section class="page-break">
+<h2>9. Build, Run and Test Guide</h2>
+<h3>9.1 Compile</h3>
+<pre>cd "C:\Users\Tricia\OneDrive\Documents\GitHub\UNIVERSITY HELP DESK OOP PROJECT"
+javac -d out *.java</pre>
+<p><code>-d out</code> writes compiled class files to the <code>out</code> directory. <code>*.java</code> compiles all project source files.</p>
+
+<h3>9.2 Run the Console Application</h3>
+<pre>java -cp out Main</pre>
+<p>Use menu options 1–10. Option 10 exits; invalid menu choices and invalid operations are reported without terminating the application.</p>
+
+<h3>9.3 Run Tests</h3>
+<pre>java -cp out HelpDeskQueueTest</pre>
+<p>Each check prints <code>PASS</code> or <code>FAIL</code>. The runner exits with a non-zero status if any test fails.</p>
+
+<h3>9.4 Limitations and Future Improvements</h3>
+<table>
+  <tr><th>Limitation</th><th>Possible Improvement</th></tr>
+  <tr><td>Data is lost after exit</td><td>Add file or database persistence</td></tr>
+  <tr><td>Ticket numbers restart</td><td>Persist or generate a globally unique sequence</td></tr>
+  <tr><td>Single-user console interface</td><td>Add staff accounts and role-based operations</td></tr>
+  <tr><td>No dates or staff assignment</td><td>Add timestamps and assigned staff records</td></tr>
+  <tr><td>Only two ticket categories</td><td>Add specialized categories through new subclasses</td></tr>
+</table>
+</section>
+
+<section class="page-break">
+<h2>10. Presentation and Defence Plan</h2>
+<h3>10.1 Recommended Five-Minute Demonstration</h3>
+<ol>
+  <li>Introduce the project and explain the manual help-desk problem.</li>
+  <li>Compile and start <code>Main</code>.</li>
+  <li>Register a technical ticket and an academic ticket.</li>
+  <li>View the waiting queue and point out FIFO order and generated numbers.</li>
+  <li>Serve the first ticket and attempt to serve another before completion.</li>
+  <li>Complete the active ticket and show the completed list and statistics.</li>
+  <li>Search for a ticket and explain the <code>null</code> not-found result.</li>
+  <li>Run <code>HelpDeskQueueTest</code> and state the 15-pass result.</li>
+</ol>
+
+<h3>10.2 Likely Defence Questions</h3>
+<table>
+  <tr><th>Question</th><th>Short Answer</th></tr>
+  <tr><td>Why is <code>Ticket</code> abstract?</td><td>It contains shared ticket behaviour but cannot itself define a specific service description.</td></tr>
+  <tr><td>Why are fields private?</td><td>To prevent direct modification and enforce controlled access.</td></tr>
+  <tr><td>Why is TicketStatus an enum?</td><td>It restricts status to three valid named values.</td></tr>
+  <tr><td>Where is inheritance used?</td><td>The two ticket subclasses extend <code>Ticket</code>.</td></tr>
+  <tr><td>How is polymorphism demonstrated?</td><td><code>Ticket</code> references call the runtime subclass override of <code>getServiceDescription()</code>.</td></tr>
+  <tr><td>How are transitions prevented?</td><td><code>start()</code> requires WAITING and <code>complete()</code> requires IN_PROGRESS.</td></tr>
+  <tr><td>How are ticket numbers unique?</td><td>The queue advances one counter only after successful registration.</td></tr>
+  <tr><td>How is FIFO enforced?</td><td><code>ArrayDeque.remove()</code> removes the earliest waiting ticket.</td></tr>
+</table>
+
+<h3>10.3 Final Submission Checklist</h3>
+<table>
+  <tr><th>Submission Item</th><th>Check</th></tr>
+  <tr><td>Java source code</td><td>All source files compile</td></tr>
+  <tr><td>Project documentation</td><td>This PDF included</td></tr>
+  <tr><td>Presentation slides</td><td>Slides submitted after presenting</td></tr>
+  <tr><td>UML diagram</td><td>Inheritance and aggregation relationships shown</td></tr>
+  <tr><td>Test evidence</td><td>15 passed, 0 failed</td></tr>
+  <tr><td>Presentation</td><td>Prepared for scheduled exam slot</td></tr>
+</table>
+
+<div class="callout"><b>Overall milestone conclusion:</b> the project provides evidence for all five required milestones. Presentation quality and final oral explanation remain the remaining live assessment factors.</div>
+</section>
+
+</body>
+</html>
